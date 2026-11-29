@@ -1,6 +1,6 @@
-= CommsDSL Specification v8.0
+= CommsDSL Specification v8.1
 Alex Robenko
-v8.0, 2026-01
+v8.1, 2026-11
 :doctype: article
 :toc: left
 :source-highlighter: rouge
@@ -8,7 +8,6 @@ v8.0, 2026-01
 :numbered!:
 :sectnums!:
 :revinfo!:
-
 
 include::intro/intro.adoc[]
 include::schema/schema.adoc[]

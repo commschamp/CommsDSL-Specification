@@ -26,7 +26,7 @@ parameters.
 [[schema-endian]]
 === Endian ===
 Default endian for the protocol can be defined using **endian** property. Supported
-values are either **big** or **little** (case insensitive). Defaults to **little**.
+values are **big**, **little**, or **system** (case insensitive). Defaults to **little**.
 [source,xml]
 ----
 <?xml version="1.0" encoding="UTF-8"?>
@@ -34,6 +34,10 @@ values are either **big** or **little** (case insensitive). Defaults to **little
     ...
 </schema>
 ----
+The **system** endian is intended to facilitate binary data encoding / decoding functionality
+(which can be system / platform specific) rather than binary communication protocol
+which is always explicit about its serialization endian
+
 The **endian** property of any subsequently defined <<fields-fields, field>>
 will default to the specified value, but can be overridden using
 its own **endian** property.

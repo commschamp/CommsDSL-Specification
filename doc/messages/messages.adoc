@@ -468,7 +468,7 @@ create alias names for the fields to keep the old client code being able to comp
 and work. Please refer to <<aliases-aliases, Aliases>> chapter for more details.
 
 [[messages-ensuring-overriding-code-injection]]
-=== Ensuring Overriding Code Injection  ===
+=== Ensuring Overriding Code Injection ===
 Similar to <<fields-common-ensuring-overriding-code-injection, fields>> the default code
 generation for the <<messages-messages, &lt;message&gt; >> definition may be incomplete or incorrect. The code generator
 is expected to allow injection of the overriding code to allow replacing or extension of
@@ -524,6 +524,20 @@ It means that some portion of copied code can be cleared.
 
     <message name="Msg2" copyCodeFrom="Msg1" nameOverride="none">
             ...
+    </message>
+</schema>
+----
+
+[[messages-alignment]]
+=== Alignment ===
+Similar to <<fields-common-alignment, fields>> the alignment requirements can be applied to
+messages using **readAlign**, **writePadAlign** and **writePadInLength** <<intro-properties, properties>>
+[source,xml]
+----
+<?xml version="1.0" encoding="UTF-8"?>
+<schema ...>
+    <message name="Msg1" readAlign="4" writePadAlign="4" writePadInLength="true">
+        ...
     </message>
 </schema>
 ----
