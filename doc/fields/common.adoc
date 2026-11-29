@@ -457,4 +457,51 @@ at the time of schema parsing rather than debugging generated incorrect code.
 </schema>
 ----
 
+[[fields-common-alignment]]
+==== Alignment ====
+When it comes to binary data encoding / decoding some specifications may require certain data alignment.
+The **CommsDSL** supports such requirement using **readAlign** <<intro-properties, property>> to
+ensure alignment of input data for the **read** operation and **writePadAlign** for padding data to ensure
+that the output of the **write** operation is padded to finish it with the required alignment for the field
+that follows.
+[source, xml]
+----
+<?xml version="1.0" encoding="UTF-8"?>
+<schema name="MyProtocol" endian="big">
+    <fields>
+        <bundle name="SomeBundle" readAlign="4" writePadAlign="4">
+            <int name="SomeIntMember" type="uint32" />
+            <string name="SomeString">
+                <lengthPrefix>
+                    <int name="Length" type="uint8" />
+                </lengthPrefix>
+            </string>
+        </bundle>
+    </fields>
+</schema>
+----
+When **readAlign** property is used, the code generator is expected to introduce an extra code that
+advances an input iterator forward until the required alignment is reached before proceeding to the
+actual read operation.
+
+Usage of the **writePadAlign** property by itself does not influence the result of the **length**
+operation, the length of the field is expected to be calculated without taking extra padding into
+account. To add the potential padding the the **length** calculation there is a need to use
+extra **writePadInLength** property with <<intro-boolean, boolean>> value.
+[source, xml]
+----
+<?xml version="1.0" encoding="UTF-8"?>
+<schema name="MyProtocol" endian="big">
+    <fields>
+        <string name="SomeString" writePadAlign="4" writePadInLength="true">
+            <lengthPrefix>
+                <int name="Length" type="uint8" />
+            </lengthPrefix>
+        </string>
+    </fields>
+</schema>
+----
+Note that **writePadInLength** property has to be used in conjunction with **writePadAlign**. It
+does not have any effect on its own.
+
 Use <<appendix-fields, properties table>> for future references.

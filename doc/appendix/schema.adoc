@@ -10,7 +10,7 @@ Refer to <<schema-schema, Schema>> chapter for detailed description.
 |**description**|string|1|no||Human readable description of the protocol.
 |**displayName**|string|7|no||Human readable name of the schema. May be used in the documentation.
 |**dslVersion**|<<intro-numeric, unsigned>>|1|no|0|Version of the used DSL.
-|**endian**|"big" or "little"|1|no|little|Endian of the protocol.
+|**endian**|"big" / "little" / "system"|1|no|little|Endian of the protocol.
 |**name**|string|1|yes||Name of the protocol. Allowed to have spaces.
 |**nonUniqueMsgIdAllowed**|<<intro-boolean, bool>>|1|no|false|Allow non-unique numeric message IDs.
 |**version**|<<intro-numeric, unsigned>>|1|no|0|Version of the protocol.
